@@ -1,5 +1,7 @@
+import { Link } from "react-router";
 import addIcon from "../assets/icons/Button.svg";
 interface MovieCardProps {
+  id: number;
   title: string;
   poster_path: string | null;
   release_date: string;
@@ -7,6 +9,7 @@ interface MovieCardProps {
 }
 
 const MovieCard = ({
+  id,
   title,
   poster_path,
   release_date,
@@ -14,15 +17,18 @@ const MovieCard = ({
 }: MovieCardProps) => {
   return (
     <div className="flex flex-col gap-4">
-      {poster_path ? (
-        <img
-          src={`https://image.tmdb.org/t/p/w500${poster_path}`}
-          alt={title}
-          className="rounded-xl aspect-2/3"
-        />
-      ) : (
-        <div className="bg-gray-700 rounded-xl aspect-2/3"></div>
-      )}
+      <Link to={`/movie/${id}`}>
+        {poster_path ? (
+          <img
+            src={`https://image.tmdb.org/t/p/w500${poster_path}`}
+            alt={title}
+            className="rounded-xl aspect-2/3"
+          />
+        ) : (
+          <div className="bg-gray-700 rounded-xl aspect-2/3"></div>
+        )}
+      </Link>
+
       <div className="flex items-center justify-between gap-2 p-1" dir="ltr">
         <div className="flex flex-col gap-1 min-w-0">
           <h3 className="truncate text-[#cad5e2]">{title}</h3>

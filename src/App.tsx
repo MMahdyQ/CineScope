@@ -2,6 +2,7 @@ import Header from "./components/Header";
 import HomePage from "./pages/HomePage";
 import { Routes, Route } from "react-router";
 import WatchlistPage from "./pages/WatchlistPage";
+import MovieDetailPage from "./pages/MovieDetailPage";
 
 const App = () => {
   return (
@@ -10,6 +11,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/watchlist" element={<WatchlistPage />} />
+        <Route path="/movie/:id" element={<MovieDetailPage />} />
       </Routes>
     </div>
   );
