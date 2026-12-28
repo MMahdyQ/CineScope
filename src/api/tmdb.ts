@@ -20,3 +20,4 @@ const request = async (path: string) => {
 
 export const getPopular = () => request("/movie/popular");
 export const getNowPlaying = () => request("/movie/now_playing");
+export const getOnTheAir = () => request("/tv/on_the_air");

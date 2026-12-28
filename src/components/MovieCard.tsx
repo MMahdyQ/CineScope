@@ -23,8 +23,8 @@ const MovieCard = ({
       ) : (
         <div className="bg-gray-700 rounded-xl aspect-2/3"></div>
       )}
-      <div className="flex justify-between gap-2 p-2" dir="ltr">
-        <div className="flex flex-col gap-2 min-w-0">
+      <div className="flex items-center justify-between gap-2 p-1" dir="ltr">
+        <div className="flex flex-col gap-1 min-w-0">
           <h3 className="truncate text-[#cad5e2]">{title}</h3>
           <div className="flex items-baseline gap-2">
             <span className="text-[#45556c]">{release_date.slice(0, 4)}</span>

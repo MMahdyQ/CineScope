@@ -6,3 +6,12 @@ export interface Movie {
   vote_average: number;
   backdrop_path: string;
 }
+
+export interface TvShow {
+  id: number;
+  name: string;
+  poster_path: string | null;
+  first_air_date: string;
+  vote_average: number;
+  backdrop_path: string;
+}
