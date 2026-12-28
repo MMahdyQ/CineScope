@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getPopular } from "../api/tmdb";
+import { getNowPlaying } from "../api/tmdb";
 import type { Movie } from "../types/types";
 import MovieSection from "../components/MovieSection";
 
@@ -12,7 +12,7 @@ const HomePage = () => {
   useEffect(() => {
     const get = async () => {
       try {
-        const call = await getPopular();
+        const call = await getNowPlaying();
         setMovies(call.results);
         setStatus("success");
       } catch (error) {
