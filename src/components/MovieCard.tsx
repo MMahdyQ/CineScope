@@ -1,0 +1,45 @@
+import addIcon from "../assets/icons/Button.svg";
+interface MovieCardProps {
+  title: string;
+  poster_path: string | null;
+  release_date: string;
+  vote_average: number;
+}
+
+const MovieCard = ({
+  title,
+  poster_path,
+  release_date,
+  vote_average,
+}: MovieCardProps) => {
+  return (
+    <div className="flex flex-col w-50 gap-4">
+      {poster_path ? (
+        <img
+          src={`https://image.tmdb.org/t/p/w500${poster_path}`}
+          alt={title}
+          className="rounded-xl aspect-2/3"
+        />
+      ) : (
+        <div className="bg-gray-700 rounded-xl aspect-2/3"></div>
+      )}
+      <div className="flex justify-between gap-2 p-2" dir="ltr">
+        <div className="flex flex-col gap-2 min-w-0">
+          <h3 className="truncate text-[#cad5e2]">{title}</h3>
+          <div className="flex items-baseline gap-2">
+            <span className="text-[#45556c]">{release_date.slice(0, 4)}</span>
+            <span className="bg-[#45556c] rounded-full h-1 w-1"></span>
+            <span className="text-[#45556c]">{vote_average.toFixed(1)}</span>
+          </div>
+        </div>
+        <div>
+          <button aria-label="add to watch list" className="h-9 w-9">
+            <img src={addIcon} alt="" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default MovieCard;
