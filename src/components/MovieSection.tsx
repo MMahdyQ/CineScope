@@ -16,7 +16,7 @@ const MovieSection = ({ title, movies }: MovieSectionProps) => {
           مشاهده همه <img src={left_icon} alt="" />
         </button>
       </div>
-      <div className="flex gap-3">
+      <div className="grid grid-cols-6 gap-3">
         {movies.slice(0, 6).map((movie) => (
           <MovieCard
             key={movie.id}

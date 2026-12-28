@@ -13,7 +13,7 @@ const MovieCard = ({
   vote_average,
 }: MovieCardProps) => {
   return (
-    <div className="flex flex-col w-50 gap-4">
+    <div className="flex flex-col gap-4">
       {poster_path ? (
         <img
           src={`https://image.tmdb.org/t/p/w500${poster_path}`}
