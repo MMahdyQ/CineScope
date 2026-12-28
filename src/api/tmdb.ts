@@ -1,9 +1,9 @@
 const url = import.meta.env.VITE_BASE_URL;
 const token = import.meta.env.VITE_ACCESS_TOKEN;
 
-export const getPopular = async () => {
+const request = async (path: string) => {
   try {
-    const res = await fetch(`${url}/movie/popular`, {
+    const res = await fetch(`${url}${path}`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -17,3 +17,6 @@ export const getPopular = async () => {
     throw error;
   }
 };
+
+export const getPopular = () => request("/movie/popular");
+export const getNowPlaying = () => request("/movie/now_playing");
