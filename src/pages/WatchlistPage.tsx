@@ -1,5 +1,5 @@
 const WatchlistPage = () => {
-  return <div></div>;
+  return <div>Watch list Page</div>;
 };
 
 export default WatchlistPage;

@@ -1,12 +1,15 @@
 import placeholder_search_icon from "../assets/icons/Right Icon.svg";
 import search_icon from "../assets/icons/Left Search Icon.svg";
+import { Link } from "react-router";
+// import HomePage from "../pages/HomePage";
+// import WatchlistPage from "../pages/WatchlistPage";
 
 const Header = () => {
   return (
     <header className="w-full flex items-center justify-between">
       <nav className="flex items-center gap-8 text-white">
-        <a href="#">خانه</a>
-        <a href="#">لیست تماشا</a>
+        <Link to="/">خانه</Link>
+        <Link to="/watchlist">لیست تماشا</Link>
       </nav>
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2 h-12 px-4 border border-[#314158] rounded-3xl w-122 focus-within:border-[#bedbff]">
