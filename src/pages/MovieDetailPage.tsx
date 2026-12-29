@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import type { MovieDetails, Status } from "../types/types";
-import { getMovieDetails } from "../api/tmdb";
-import download_icon from "../assets/icons/Download icon.svg";
+import type { MovieDetails, Status, Video } from "../types/types";
+import { getMovieDetails, getMovieVideo } from "../api/tmdb";
 import trailer_icon from "../assets/icons/Trailer icon.svg";
 import watchlist_icon from "../assets/icons/watchlist icon.svg";
 
@@ -10,12 +9,22 @@ const MovieDetailPage = () => {
   const { id } = useParams();
   const [movieDetails, setMovieDetails] = useState<MovieDetails | null>(null);
   const [status, setStatus] = useState<Status>("loading");
+  const [trailerKey, setTrailerKey] = useState<string | null>(null);
 
   useEffect(() => {
     const loadMovie = async () => {
       try {
         if (!id) return;
         const details = await getMovieDetails(id);
+        const videos = await getMovieVideo(id);
+
+        const trailer = videos.results.find(
+          (video: Video) =>
+            video.site === "YouTube" && video.type === "Trailer",
+        );
+
+        setTrailerKey(trailer?.key ?? null);
+
         setMovieDetails(details);
         setStatus("success");
       } catch (error) {
@@ -66,14 +75,17 @@ const MovieDetailPage = () => {
         <p>{movieDetails.overview}</p>
 
         <div className="flex items-center gap-6">
-          <button className="bg-[#bedbff] text-[#020618] rounded-2xl h-12 px-2 flex gap-1 items-center cursor-pointer">
-            دانلود
-            <img src={download_icon} alt="" />
-          </button>
-          <button className="bg-[#193cb8] text-[#bedbff] rounded-2xl h-12 px-2 flex gap-1 items-center cursor-pointer">
-            مشاهده تریلر
-            <img src={trailer_icon} alt="" />
-          </button>
+          {trailerKey && (
+            <a
+              href={`https://www.youtube.com/watch?v=${trailerKey}`}
+              target="_blank"
+              rel="noreferrer"
+              className="bg-[#193cb8] text-[#bedbff] rounded-2xl h-12 px-2 flex gap-1 items-center cursor-pointer"
+            >
+              مشاهده تریلر
+              <img src={trailer_icon} alt="" />
+            </a>
+          )}
           <button className="bg-[#193cb8] text-[#bedbff] rounded-2xl h-12 px-2 flex gap-1 items-center cursor-pointer">
             <img src={watchlist_icon} alt="" />
             لیست تماشا

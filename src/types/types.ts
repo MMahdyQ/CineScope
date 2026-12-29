@@ -33,3 +33,9 @@ export interface MovieDetails {
   backdrop_path: string | null;
   runtime: number;
 }
+
+export interface Video {
+  key: string;
+  site: string;
+  type: string;
+}

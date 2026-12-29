@@ -22,3 +22,4 @@ export const getPopular = () => request("/movie/popular");
 export const getNowPlaying = () => request("/movie/now_playing");
 export const getOnTheAir = () => request("/tv/on_the_air");
 export const getMovieDetails = (id: string) => request(`/movie/${id}`);
+export const getMovieVideo = (id: string) => request(`/movie/${id}/videos`);
