@@ -1,20 +1,15 @@
 import { Link } from "react-router";
 import addIcon from "../assets/icons/Button.svg";
+import type { Movie } from "../types/types";
+import { useWatchlist } from "../store/watchlist";
 interface MovieCardProps {
-  id: number;
-  title: string;
-  poster_path: string | null;
-  release_date: string;
-  vote_average: number;
+  movie: Movie;
 }
 
-const MovieCard = ({
-  id,
-  title,
-  poster_path,
-  release_date,
-  vote_average,
-}: MovieCardProps) => {
+const MovieCard = ({ movie }: MovieCardProps) => {
+  const { id, title, poster_path, release_date, vote_average } = movie;
+  const addToWatchlist = useWatchlist((state) => state.addItem);
+
   return (
     <div className="flex flex-col gap-4">
       <Link to={`/movie/${id}`}>
@@ -39,7 +34,11 @@ const MovieCard = ({
           </div>
         </div>
         <div>
-          <button aria-label="add to watch list" className="h-9 w-9">
+          <button
+            onClick={() => addToWatchlist(movie)}
+            aria-label="add to watch list"
+            className="h-9 w-9"
+          >
             <img src={addIcon} alt="" />
           </button>
         </div>

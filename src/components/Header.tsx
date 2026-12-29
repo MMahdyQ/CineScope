@@ -1,15 +1,20 @@
 import placeholder_search_icon from "../assets/icons/Right Icon.svg";
 import search_icon from "../assets/icons/Left Search Icon.svg";
 import { Link } from "react-router";
-// import HomePage from "../pages/HomePage";
-// import WatchlistPage from "../pages/WatchlistPage";
+import { useWatchlist } from "../store/watchlist";
 
 const Header = () => {
+  const itemsLength = useWatchlist((state) => state.items.length);
   return (
     <header className="w-full flex items-center justify-between">
       <nav className="flex items-center gap-8 text-white">
         <Link to="/">خانه</Link>
-        <Link to="/watchlist">لیست تماشا</Link>
+        <div>
+          <Link to="/watchlist">لیست تماشا</Link>
+          <span className="text-[10px] bg-[#193cb8] rounded-full p-1">
+            {itemsLength}
+          </span>
+        </div>
       </nav>
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2 h-12 px-4 border border-[#314158] rounded-3xl w-122 focus-within:border-[#bedbff]">

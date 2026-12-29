@@ -18,14 +18,7 @@ const MovieSection = ({ title, movies }: MovieSectionProps) => {
       </div>
       <div className="grid grid-cols-6 gap-3">
         {movies.slice(0, 6).map((movie) => (
-          <MovieCard
-            key={movie.id}
-            id={movie.id}
-            title={movie.title}
-            poster_path={movie.poster_path}
-            vote_average={movie.vote_average}
-            release_date={movie.release_date}
-          />
+          <MovieCard key={movie.id} movie={movie} />
         ))}
       </div>
     </div>
