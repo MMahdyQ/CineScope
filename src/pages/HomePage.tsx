@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { getNowPlaying, getOnTheAir } from "../api/tmdb";
-import type { Movie, TvShow } from "../types/types";
+import type { Movie, Status, TvShow } from "../types/types";
 import MovieSection from "../components/MovieSection";
-
-type Status = "loading" | "success" | "error";
 
 const HomePage = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
