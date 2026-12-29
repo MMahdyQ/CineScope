@@ -4,6 +4,8 @@ import type { MovieDetails, Status, Video } from "../types/types";
 import { getMovieDetails, getMovieVideo } from "../api/tmdb";
 import trailer_icon from "../assets/icons/Trailer icon.svg";
 import watchlist_icon from "../assets/icons/watchlist icon.svg";
+import imdb_icon from "../assets/icons/imdb-icon.svg";
+import { formatRuntime } from "../utils/formatRuntime";
 
 const MovieDetailPage = () => {
   const { id } = useParams();
@@ -55,9 +57,12 @@ const MovieDetailPage = () => {
       <div className="flex flex-col gap-6">
         <h2>{movieDetails.title}</h2>
         <div className="flex items-center gap-6">
-          <span>{movieDetails.vote_average.toFixed(1)}</span>
+          <div className="flex items-center gap-2">
+            <img src={imdb_icon} alt="" />
+            <span>{movieDetails.vote_average.toFixed(1)}</span>
+          </div>
           <div className="h-1.5 w-1.5 bg-[#D9D9D9] rounded-full"></div>
-          <span>{movieDetails.runtime}m</span>
+          <span>{formatRuntime(movieDetails.runtime)}</span>
           <div className="h-1.5 w-1.5 bg-[#D9D9D9] rounded-full"></div>
           <span>{movieDetails.release_date.slice(0, 4)}</span>
         </div>
