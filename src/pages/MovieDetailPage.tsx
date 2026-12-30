@@ -4,7 +4,7 @@ import type { MovieDetails, Status, Video } from "../types/types";
 import { getMovieDetails, getMovieVideo } from "../api/tmdb";
 import imdb_icon from "../assets/icons/imdb-icon.svg";
 import { formatRuntime } from "../utils/formatRuntime";
-import { useWatchlist } from "../store/watchlist";
+import { useWatchlistToggle } from "../hooks/useWatchlistToggle";
 
 const MovieDetailPage = () => {
   const { id } = useParams();
@@ -12,11 +12,7 @@ const MovieDetailPage = () => {
   const [status, setStatus] = useState<Status>("loading");
   const [trailerKey, setTrailerKey] = useState<string | null>(null);
 
-  const addToWatchlist = useWatchlist((state) => state.addItem);
-  const removeFromWatchlist = useWatchlist((state) => state.removeItem);
-  const isInWatchlist = useWatchlist((state) =>
-    state.items.some((item) => item.id === movieDetails?.id),
-  );
+  const { isInWatchlist, toggle } = useWatchlistToggle(movieDetails);
 
   useEffect(() => {
     const loadMovie = async () => {
@@ -96,11 +92,7 @@ const MovieDetailPage = () => {
             </a>
           )}
           <button
-            onClick={
-              isInWatchlist
-                ? () => removeFromWatchlist(movieDetails.id)
-                : () => addToWatchlist(movieDetails)
-            }
+            onClick={toggle}
             className={`${isInWatchlist ? "bg-[#9f0712] text-[#ffc9c9]" : "bg-[#193cb8] text-[#bedbff] "} rounded-2xl h-12 px-4 cursor-pointer`}
           >
             {isInWatchlist ? "حذف از لیست تماشا" : "افزودن به لیست تماشا"}

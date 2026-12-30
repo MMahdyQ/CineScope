@@ -1,19 +1,15 @@
 import { Link } from "react-router";
 import addIcon from "../assets/icons/Button.svg";
 import type { Movie } from "../types/types";
-import { useWatchlist } from "../store/watchlist";
 import removeIcon from "../assets/icons/removeWatchlist.svg";
+import { useWatchlistToggle } from "../hooks/useWatchlistToggle";
 interface MovieCardProps {
   movie: Movie;
 }
 
 const MovieCard = ({ movie }: MovieCardProps) => {
   const { id, title, poster_path, release_date, vote_average } = movie;
-  const addToWatchlist = useWatchlist((state) => state.addItem);
-  const removeFromWatchlist = useWatchlist((state) => state.removeItem);
-  const isInWatchlist = useWatchlist((state) =>
-    state.items.some((item) => item.id === id),
-  );
+  const { isInWatchlist, toggle } = useWatchlistToggle(movie);
 
   return (
     <div className="flex flex-col gap-4">
@@ -40,11 +36,7 @@ const MovieCard = ({ movie }: MovieCardProps) => {
         </div>
         <div>
           <button
-            onClick={
-              isInWatchlist
-                ? () => removeFromWatchlist(id)
-                : () => addToWatchlist(movie)
-            }
+            onClick={toggle}
             aria-label={
               isInWatchlist ? "remove from watchlist" : "add to watch list"
             }
