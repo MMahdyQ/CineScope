@@ -2,16 +2,21 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import type { MovieDetails, Status, Video } from "../types/types";
 import { getMovieDetails, getMovieVideo } from "../api/tmdb";
-import trailer_icon from "../assets/icons/Trailer icon.svg";
-import watchlist_icon from "../assets/icons/watchlist icon.svg";
 import imdb_icon from "../assets/icons/imdb-icon.svg";
 import { formatRuntime } from "../utils/formatRuntime";
+import { useWatchlist } from "../store/watchlist";
 
 const MovieDetailPage = () => {
   const { id } = useParams();
   const [movieDetails, setMovieDetails] = useState<MovieDetails | null>(null);
   const [status, setStatus] = useState<Status>("loading");
   const [trailerKey, setTrailerKey] = useState<string | null>(null);
+
+  const addToWatchlist = useWatchlist((state) => state.addItem);
+  const removeFromWatchlist = useWatchlist((state) => state.removeItem);
+  const isInWatchlist = useWatchlist((state) =>
+    state.items.some((item) => item.id === movieDetails?.id),
+  );
 
   useEffect(() => {
     const loadMovie = async () => {
@@ -85,15 +90,20 @@ const MovieDetailPage = () => {
               href={`https://www.youtube.com/watch?v=${trailerKey}`}
               target="_blank"
               rel="noreferrer"
-              className="bg-[#193cb8] text-[#bedbff] rounded-2xl h-12 px-2 flex gap-1 items-center cursor-pointer"
+              className="bg-[#193cb8] text-[#bedbff] rounded-2xl h-12 px-4 flex gap-1 items-center cursor-pointer"
             >
               مشاهده تریلر
-              <img src={trailer_icon} alt="" />
             </a>
           )}
-          <button className="bg-[#193cb8] text-[#bedbff] rounded-2xl h-12 px-2 flex gap-1 items-center cursor-pointer">
-            <img src={watchlist_icon} alt="" />
-            لیست تماشا
+          <button
+            onClick={
+              isInWatchlist
+                ? () => removeFromWatchlist(movieDetails.id)
+                : () => addToWatchlist(movieDetails)
+            }
+            className={`${isInWatchlist ? "bg-[#9f0712] text-[#ffc9c9]" : "bg-[#193cb8] text-[#bedbff] "} rounded-2xl h-12 px-4 cursor-pointer`}
+          >
+            {isInWatchlist ? "حذف از لیست تماشا" : "افزودن به لیست تماشا"}
           </button>
         </div>
       </div>
