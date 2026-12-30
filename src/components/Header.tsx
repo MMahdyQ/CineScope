@@ -33,7 +33,7 @@ const Header = () => {
           <img src={search_icon} alt="" />
         </button>
       </div>
-      <h1 className="text-[#bedbff] font-bold text-2xl">Cine Scope</h1>
+      <h1 className="text-[#bedbff] font-bold text-2xl">CineScope</h1>
     </header>
   );
 };
