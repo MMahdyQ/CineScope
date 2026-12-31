@@ -49,7 +49,7 @@ const MovieDetailPage = () => {
           <img
             src={`https://image.tmdb.org/t/p/w500${movieDetails.poster_path}`}
             alt={movieDetails.title}
-            className="w-76.5 h-113.5 rounded-xl"
+            className="aspect-2/3 rounded-xl"
           />
         ) : (
           <div className="bg-gray-700 rounded-xl aspect-2/3"></div>
