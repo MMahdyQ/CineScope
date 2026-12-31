@@ -21,6 +21,7 @@ const HomePage = () => {
           release_date: show.first_air_date,
           vote_average: show.vote_average,
           backdrop_path: show.backdrop_path,
+          media_type: "tv",
         }));
 
         setMovies(movieCall.results);

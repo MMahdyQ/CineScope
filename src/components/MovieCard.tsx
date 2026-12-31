@@ -8,12 +8,13 @@ interface MovieCardProps {
 }
 
 const MovieCard = ({ movie }: MovieCardProps) => {
-  const { id, title, poster_path, release_date, vote_average } = movie;
+  const { id, title, poster_path, release_date, vote_average, media_type } =
+    movie;
   const { isInWatchlist, toggle } = useWatchlistToggle(movie);
 
   return (
     <div className="flex flex-col gap-4">
-      <Link to={`/movie/${id}`}>
+      <Link to={media_type === "tv" ? `/tv/${id}` : `/movie/${id}`}>
         {poster_path ? (
           <img
             src={`https://image.tmdb.org/t/p/w500${poster_path}`}

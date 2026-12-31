@@ -5,6 +5,7 @@ export interface Movie {
   release_date: string;
   vote_average: number;
   backdrop_path: string | null;
+  media_type?: "movie" | "tv";
 }
 
 export interface TvShow {
